@@ -1,0 +1,354 @@
+<!doctype html>
+<!--
+  REL-028/031：下载／更新／回传页。**英文**（Leo 2026-08-01：「网页要英文的」）。
+
+  ── 放在哪儿 ──────────────────────────────────────────────────────
+  这一份是给 **GitHub Pages** 用的完整页面（`index.html`）：
+
+    1. 开一个**公开**仓库，只放这一页 + `latest.json` + Releases 里的 zip；
+       源码仓库照旧私有——Pages 与 Releases 都不要求公开源码。
+       （Pages 要公开仓库才免费，所以两个仓库分开。）
+    2. 仓库设置 → Pages → 从 main 分支的根目录发布。
+    3. 得到 `https://<账号>.github.io/<仓库>/`，Wix 上放一个按钮链过去就行。
+
+  为什么不把 zip 传到 Wix：那是一份 120 MB 的二进制，而 Wix 的媒体管理器
+  给的链接不稳定、也不适合放安装包。GitHub Releases 每个文件到 2 GB、
+  链接永久、还自带下载计数。
+
+  `latest.json` 与这一页放同一个目录，app 每天最多取它一次（REL-029）。
+  `package-release.sh` 每次打包都会生成一份，照着传上去即可。
+
+  ── 同一份内容要贴进 Wix 的话 ────────────────────────────────────
+  用 `wix-embed.html`（那一份是嵌入代码，没有 <html>/<head>）。
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keybord — type English by sound</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #17191c; --muted: #5f6672; --line: #e5e7eb; --card: #fafafa;
+    --accent: #1f6feb; --warn-bg: #fff7ed; --warn-line: #fdba74;
+    --ok-bg: #f0fdf4; --ok-line: #86efac; --bad: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --fg: #e8eaed; --muted: #9aa1ab; --line: #262a31; --card: #161a20;
+      --accent: #6aa4ff; --warn-bg: #2a1f12; --warn-line: #7c4a12;
+      --ok-bg: #10231a; --ok-line: #1e5c3a; --bad: #f87171;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto; padding: 48px 22px 72px; max-width: 720px;
+    font: 15.5px/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    color: var(--fg); background: var(--bg);
+  }
+  h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 10px; }
+  h2 { font-size: 19px; margin: 0 0 12px; letter-spacing: -0.01em; }
+  h3 { font-size: 15px; margin: 18px 0 6px; }
+  p { margin: 0 0 12px; }
+  .lede { color: var(--muted); font-size: 17px; margin: 0 0 30px; }
+  .card { border: 1px solid var(--line); background: var(--card); border-radius: 14px; padding: 22px; margin: 0 0 18px; }
+  .card.warn { background: var(--warn-bg); border-color: var(--warn-line); }
+  .card.ok { background: var(--ok-bg); border-color: var(--ok-line); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  a.btn, button.btn {
+    display: inline-block; border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+    border-radius: 10px; padding: 11px 18px; font: inherit; font-size: 14.5px;
+    text-decoration: none; cursor: pointer;
+  }
+  a.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  a.btn:hover, button.btn:hover { filter: brightness(1.07); }
+  .meta { color: var(--muted); font-size: 13px; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
+    background: rgba(127,127,127,.13); padding: 1px 5px; border-radius: 4px; }
+  .sha { display: block; word-break: break-all; margin-top: 10px; padding: 9px 11px; }
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+  ol.steps > li { counter-increment: s; position: relative; padding-left: 36px; margin-bottom: 16px; }
+  ol.steps > li:last-child { margin-bottom: 0; }
+  ol.steps > li::before {
+    content: counter(s); position: absolute; left: 0; top: 1px; width: 24px; height: 24px;
+    border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700;
+    display: grid; place-items: center;
+  }
+  ul.plain { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+  ul.plain li { margin-bottom: 5px; }
+  .pair { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; }
+  .pair b { color: var(--accent); font-weight: 600; }
+  .todo { color: var(--bad); font-weight: 700; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 34px 0; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 34px; }
+</style>
+</head>
+<body>
+
+<h1>Keybord</h1>
+<p class="lede">
+  Type English the way it sounds. Keybord works out the word you meant —
+  using how it sounds <em>and</em> what it has learned about you. Everything runs on your own Mac.
+</p>
+
+<p class="pair" style="margin-bottom:26px">
+  pernans → <b>pronounce</b> &nbsp;·&nbsp; seperet → <b>separate</b> &nbsp;·&nbsp;
+  npnworkspace → <b>npm workspaces</b> &nbsp;·&nbsp; denfenneteily → <b>definitely</b>
+</p>
+
+<!-- ── Download ───────────────────────────────────────────────── -->
+<div class="card">
+  <h2>Download</h2>
+  <div class="row">
+    <a class="btn primary" id="kb-download" href="#">Download for macOS</a>
+    <span class="meta" id="kb-version"></span>
+  </div>
+  <p class="meta" style="margin-top:12px">
+    macOS 13 or newer · Apple silicon and Intel · about 120 MB
+  </p>
+  <code class="sha mono" id="kb-sha"></code>
+  <p class="meta">
+    That is the checksum. To confirm nothing was altered in transit, run
+    <code>shasum -a 256 &lt;the file&gt;.zip</code> and compare.
+  </p>
+</div>
+
+<!-- ── This is an experimental build ──────────────────────────── -->
+<div class="card warn">
+  <h2>Everything published here is an experimental build — here is what that means</h2>
+  <p>
+    Not “nearly finished”. Experimental in the literal sense: <b>this is an attempt at a problem
+    that has almost no prior work behind it</b>, and you are looking at how far it has got.
+  </p>
+  <h3>Why the problem is hard</h3>
+  <p>
+    Spell-checkers are built for <b>typos</b> — one wrong key, one transposed pair, an edit or two away
+    from the right word. That is a solved, crowded field.
+  </p>
+  <p>
+    Keybord is for something else: you <b>rebuild the whole word from its sound</b> because you never
+    learned the spelling. <code>pernans</code> is not one key away from <code>pronounce</code> —
+    it shares almost no letters. No edit-distance checker finds that, and a general language model
+    does not know that <code>seemcore</code> is your project called <code>seam-core</code>.
+  </p>
+  <h3>Where it actually stands</h3>
+  <ul class="plain">
+    <li><b>Roughly one in four.</b> On real misspellings collected from real use, the model puts the
+      correct word in the candidate list about a quarter of the time. That is the current ceiling —
+      not a bug, and not something a better prompt fixes.</li>
+    <li><b>It never changes your text on its own</b> when it is unsure. A word it has not seen before
+      is marked and waits for you; press Esc and not one character moves.</li>
+    <li><b>It gets specifically better at you.</b> Confirm the same correction twice and it starts
+      remembering; four times and it will apply it for you. That part works today, and it is the
+      part general-purpose tools cannot do.</li>
+  </ul>
+  <p style="margin-top:12px">
+    So: expect it to miss often, expect it to improve on the words <em>you</em> use, and expect the
+    published builds to change while that is happening. Each build carries an expiry date; after it
+    passes, the app keeps working but shows one suggestion instead of six and stops auto-correcting.
+    Nothing you typed or saved is ever affected.
+  </p>
+</div>
+
+<!-- ── Install ────────────────────────────────────────────────── -->
+<div class="card">
+  <h2>Installing — three steps, no Terminal</h2>
+  <ol class="steps">
+    <li>Unzip and <b>double-click “安装 Keybord” (Install Keybord)</b>. It finds any older copy,
+      tells you what it found, and installs to <code>~/Applications</code> for you.</li>
+    <li>
+      macOS will most likely block it the first time — “cannot verify the developer”. Open
+      <b>System Settings → Privacy &amp; Security</b>, scroll to the bottom, and click <b>Open Anyway</b>.
+      <p class="meta" style="margin:6px 0 0">
+        The app is self-signed rather than signed with an Apple Developer ID ($99/year plus notarisation),
+        which is the honest trade for a small test build. The old Control-click→Open shortcut was removed
+        in macOS 15, so System Settings is the way now. <b>You do this once</b> — the installed app
+        opens on a plain double-click afterwards.
+      </p>
+    </li>
+    <li>Open Keybord. It asks which language you fall back to, then walks you through installing a
+      model that runs <b>on your own machine</b> (about 2 GB; it asks before downloading).
+      Without that model you can still type, but nothing gets corrected.</li>
+  </ol>
+</div>
+
+<!-- ── Updating ───────────────────────────────────────────────── -->
+<div class="card ok">
+  <h2>Updating — your data stays</h2>
+  <p>
+    Download and double-click the installer again. It closes the running copy and replaces it.
+    The app also checks this page for a new build <b>once a day</b> and tells you when there is one —
+    that request carries nothing at all, not even your version number, and you can switch it off in
+    Settings → Privacy.
+  </p>
+  <p>
+    <b>Nothing you have accumulated is lost.</b> Your confirmed corrections, your personal vocabulary
+    and the spelling habits it has learned live in
+    <code>~/Library/Application Support/Keybord</code>, which replacing the app never touches.
+    The installer reads that folder first and tells you exactly what it found —
+    “137 corrections, 24 personal words” — before you press anything.
+  </p>
+</div>
+
+<hr>
+
+<!-- ── Why sending data back matters ──────────────────────────── -->
+<div class="card">
+  <h2>The one thing I would love your help with</h2>
+  <p>
+    <b>Send me the words you got wrong.</b> Not as a favour — it is the single input that decides
+    how good this can get, and here is the actual mechanism.
+  </p>
+
+  <h3>1. The data does not exist anywhere else</h3>
+  <p>
+    Public spelling corpora are typo corpora: <code>teh</code> → <code>the</code>, one slipped key.
+    What this tool needs is the other kind — <code>prenumse</code> → <code>pronounce</code>,
+    a word rebuilt from its sound by someone who never saw it written. Nobody has collected that
+    at scale. <b>Every word you get wrong is a labelled example of exactly the thing that is missing.</b>
+  </p>
+
+  <h3>2. It is measured against, not just “used for training”</h3>
+  <p>
+    The candidate generator and the ranking are tuned against a fixed set of real misspellings, and
+    every change is scored on it. A bigger, more varied set means the score means more —
+    right now a handful of examples can move the number, which is precisely the problem.
+    Your batch makes the measurement honest before it makes the model better.
+  </p>
+
+  <h3>3. The refusals are worth as much as the successes</h3>
+  <p>
+    Keybord has a guardrail that blocks any change it cannot justify, and <b>every block is logged</b>.
+    That log is the only evidence I accept for widening what it is allowed to fix — categories get
+    added because the log proves they are needed, never because they sound reasonable.
+    When you send data back, you are sending that evidence.
+  </p>
+
+  <h3>4. Your own copy improves either way — this is about everyone else’s</h3>
+  <p>
+    Corrections you confirm are applied locally and immediately; that never leaves your Mac and
+    happens whether or not you send anything. Exporting is what turns your private improvement
+    into a better starting point for the next person.
+  </p>
+
+  <h3>How to send it</h3>
+  <ol class="steps" style="margin-top:10px">
+    <li>Menu bar icon → <b>“Export data for optimisation…”</b> (it is at the top level).</li>
+    <li>It <b>shows you exactly what is in the bundle</b> and only writes the file after you agree.</li>
+    <li>Click below and <b>attach that file</b> to the email.</li>
+  </ol>
+  <div class="row" style="margin-top:18px">
+    <a class="btn primary" id="kb-mail" href="#">Email it to me</a>
+    <button class="btn" type="button" id="kb-copy">Copy the address</button>
+    <span class="meta" id="kb-copied" hidden>copied</span>
+  </div>
+  <ul class="plain">
+    <li><b>In the bundle:</b> the word you typed, the word you meant, which candidates were offered,
+      which one you picked, and the changes the guardrail refused to make.</li>
+    <li><b>Not in the bundle:</b> <b>your sentences</b> — word-level records only. No file paths,
+      no identity, no settings, no clipboard, nothing you wrote around those words.</li>
+    <li>A README inside spells out each exclusion. Entirely optional: everything works the same
+      if you never export anything.</li>
+    <li>The email cannot attach the file for you — browsers cannot do that — so please drag it in.</li>
+  </ul>
+</div>
+
+<footer>
+  Questions, bug reports, or a licence when your build expires: same address.
+  <span id="kb-foot-mail"></span>
+</footer>
+
+<script>
+  // ── Fill these in, or upload latest.json next to this page ──────────
+  // The page reads latest.json first (same folder), so publishing a new build
+  // is one file upload — no editing here. These are the fallbacks.
+  var KB_CONFIG = {
+    downloadUrl: "PASTE_DOWNLOAD_URL_HERE",
+    version: "v0.1",
+    build: "PASTE_BUILD_COMMIT_HERE",
+    expiry: "PASTE_EXPIRY_DATE_HERE",
+    sha256: "PASTE_SHA256_HERE",
+    email: "PASTE_YOUR_EMAIL_HERE"
+  };
+
+  (function () {
+    var TODO = /^PASTE_/;
+    function todo(field) {
+      return '<span class="todo">[' + field + ' — not filled in yet: see KB_CONFIG at the bottom of this file]</span>';
+    }
+
+    function render(cfg) {
+      var dl = document.getElementById("kb-download");
+      if (TODO.test(cfg.downloadUrl || "PASTE_")) {
+        dl.removeAttribute("href");
+        dl.style.opacity = ".55";
+        dl.style.cursor = "not-allowed";
+        if (!dl.dataset.flagged) { dl.insertAdjacentHTML("afterend", " " + todo("downloadUrl")); dl.dataset.flagged = "1"; }
+      } else {
+        dl.href = cfg.downloadUrl;
+        dl.setAttribute("download", "");
+      }
+
+      document.getElementById("kb-version").innerHTML =
+        TODO.test(cfg.build || "PASTE_")
+          ? (cfg.version || "") + " " + todo("build")
+          : (cfg.version || "") + " · build " + cfg.build
+            + (TODO.test(cfg.expiry || "PASTE_") ? "" : " · expires " + cfg.expiry);
+
+      var sha = document.getElementById("kb-sha");
+      if (TODO.test(cfg.sha256 || "PASTE_")) { sha.innerHTML = todo("sha256"); }
+      else { sha.textContent = "SHA-256  " + cfg.sha256; }
+
+      var mail = document.getElementById("kb-mail");
+      var copy = document.getElementById("kb-copy");
+      if (TODO.test(cfg.email || "PASTE_")) {
+        mail.removeAttribute("href");
+        mail.style.opacity = ".55";
+        copy.disabled = true;
+        if (!mail.dataset.flagged) { mail.insertAdjacentHTML("afterend", " " + todo("email")); mail.dataset.flagged = "1"; }
+        return;
+      }
+      var subject = "Keybord optimisation data (" + (cfg.build || cfg.version || "") + ")";
+      var body = [
+        "(Please attach the file that \"Export data for optimisation…\" wrote, then send.)",
+        "",
+        "Build I am on: " + (cfg.build || cfg.version || ""),
+        "Language I fall back to: ",
+        "Anything you want to tell me: ",
+        ""
+      ].join("\n");
+      mail.href = "mailto:" + cfg.email + "?subject=" + encodeURIComponent(subject)
+        + "&body=" + encodeURIComponent(body);
+      document.getElementById("kb-foot-mail").innerHTML =
+        '<a href="mailto:' + cfg.email + '">' + cfg.email + '</a>';
+      copy.addEventListener("click", function () {
+        var done = document.getElementById("kb-copied");
+        function shown() { done.hidden = false; setTimeout(function () { done.hidden = true; }, 2000); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cfg.email).then(shown, function () { window.prompt("Copy this:", cfg.email); });
+        } else { window.prompt("Copy this:", cfg.email); }
+      });
+    }
+
+    render(KB_CONFIG);
+
+    // latest.json is the same file the app reads once a day (REL-029).
+    // Reading it here too means **one upload updates both** — a page that says
+    // one version while the app is told another is worse than no page at all.
+    fetch("latest.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (feed) {
+        if (!feed || feed.schemaVersion !== 1) return;
+        render({
+          downloadUrl: feed.downloadURL || KB_CONFIG.downloadUrl,
+          version: feed.version ? "v" + feed.version : KB_CONFIG.version,
+          build: feed.build || KB_CONFIG.build,
+          expiry: feed.expiry || KB_CONFIG.expiry,
+          sha256: feed.sha256 || KB_CONFIG.sha256,
+          email: KB_CONFIG.email
+        });
+      })
+      .catch(function () { /* no feed yet — the fallbacks above already rendered */ });
+  })();
+</script>
+</body>
+</html>
