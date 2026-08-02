@@ -25,7 +25,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keybord — type English by sound</title>
+<title>Demotic Keyboard — type English by sound</title>
 <style>
   :root {
     --bg: #ffffff; --fg: #17191c; --muted: #5f6672; --line: #e5e7eb; --card: #fafafa;
@@ -84,16 +84,105 @@
 </head>
 <body>
 
-<h1>Keybord</h1>
+<h1>Demotic Keyboard</h1>
 <p class="lede">
-  Type English the way it sounds. Keybord works out the word you meant —
-  using how it sounds <em>and</em> what it has learned about you. Everything runs on your own Mac.
+  Type English the way it sounds. It works out the word you meant — from how it sounds
+  <em>and</em> from what it has learned about <em>you</em>. It also reads a foreign passage back
+  to you in your own language. Everything runs on your own Mac; nothing you type leaves it.
 </p>
 
 <p class="pair" style="margin-bottom:26px">
   pernans → <b>pronounce</b> &nbsp;·&nbsp; seperet → <b>separate</b> &nbsp;·&nbsp;
   npnworkspace → <b>npm workspaces</b> &nbsp;·&nbsp; denfenneteily → <b>definitely</b>
 </p>
+
+<!-- ── What makes it different ────────────────────────────────── -->
+<div class="card">
+  <h2>How this differs from the spell checker you already have</h2>
+
+  <h3>It fixes <em>your</em> English, not English</h3>
+  <p>
+    Every spell checker on your machine already fixes <code>recieve</code>. None of them knows that
+    <code>seemcore</code> is <code>seam-core</code>, that <code>picfit</code> is a real project and not
+    a typo, or that you always write <code>npnworkspace</code>. Those are the words that actually cost
+    you time, and they are the ones nothing else can help with — because they are yours.
+    This tool learns them, from you, on your machine.
+  </p>
+
+  <h3>It assumes you do not know the spelling — not that you hit the wrong key</h3>
+  <p>
+    Autocorrect is built for slips: one finger landed a key over, so <code>teh</code> becomes
+    <code>the</code>. That is a different problem with a different shape. <code>denfenneteily</code>
+    is not a slip — it is what <em>definitely</em> sounds like to someone writing at speed in a
+    second language. Sound-first matching finds it; keystroke-distance does not.
+  </p>
+
+  <h3>It refuses to guess</h3>
+  <p>
+    Every substitution has to clear a guard before you ever see it: the replacement must be among the
+    words that genuinely sound like what you typed, or meet an objective test. When it cannot back a
+    change, <b>it leaves your text exactly as you wrote it</b> — and when it is unsure it asks instead
+    of acting. There is no setting to switch that off.
+  </p>
+
+  <h3>Nothing you type leaves this Mac</h3>
+  <p>
+    Correction, translation and language detection all run locally against a model you install
+    yourself. The app makes exactly one outbound request in its whole life: a once-a-day check for a
+    newer version, which sends nothing at all — not even which version you are on. You can turn that
+    off too.
+  </p>
+</div>
+
+<!-- ── The name ───────────────────────────────────────────────── -->
+<div class="card">
+  <h2>Why it is called that</h2>
+  <p>
+    The Rosetta Stone carries the same text in three scripts. One is hieroglyphic — sacred, formal,
+    carved for the gods. Another is <b>Demotic</b>: the everyday hand that ordinary Egyptians actually
+    wrote in. From Greek <i>dēmotikós</i>, “of the people, of common speech”.
+  </p>
+  <p>
+    There is a second, closer story. For over a century Greece argued about whether to write
+    <i>Katharevousa</i> — a purified, deliberately archaic form — or <b>dimotikí</b>, the language
+    people actually spoke. In 1976 the everyday one won and became the official language of the country.
+  </p>
+  <p>
+    That is the whole idea here: <b>the way you actually talk is allowed to be the way you type.</b>
+    The name is its own example — it is the word for “the plain everyday version”.
+  </p>
+</div>
+
+<!-- ── What it does ───────────────────────────────────────────── -->
+<div class="card">
+  <h2>What it does</h2>
+
+  <h3>Type by sound, anywhere</h3>
+  <p>
+    Press <code>⌥Space</code> for a small box, type how it sounds, press <code>⏎</code> and the fixed
+    text is on your clipboard. Select text in any app and press the same key to have it fixed in place.
+  </p>
+
+  <h3>Read a passage you cannot read</h3>
+  <p>
+    Select anything and press <code>⌥⇧Space</code>. Any language, into yours — and if what you selected
+    is already in your language, it goes the other way instead, into the language you write in.
+    <b>Press the key again to flip the direction</b> if it guessed wrong on a mixed-language sentence.
+    Nothing touches your clipboard until you press <code>⏎</code>; <code>Esc</code> leaves it untouched.
+  </p>
+
+  <h3>A word you only know in your own language</h3>
+  <p>
+    Write it in your language mid-sentence and press <code>⇥</code>. It offers the English that belongs
+    in that slot — <b>always as a suggestion, never applied on its own</b>.
+  </p>
+
+  <h3>It gets better at you specifically</h3>
+  <p>
+    Confirmed corrections, the words you teach it with <code>wrong/right</code>, and an optional
+    calibration all build a picture of how <em>you</em> spell. That picture stays on your Mac.
+  </p>
+</div>
 
 <!-- ── Download ───────────────────────────────────────────────── -->
 <div class="card">
@@ -125,7 +214,7 @@
     from the right word. That is a solved, crowded field.
   </p>
   <p>
-    Keybord is for something else: you <b>rebuild the whole word from its sound</b> because you never
+    Demotic Keyboard is for something else: you <b>rebuild the whole word from its sound</b> because you never
     learned the spelling. <code>pernans</code> is not one key away from <code>pronounce</code> —
     it shares almost no letters. No edit-distance checker finds that, and a general language model
     does not know that <code>seemcore</code> is your project called <code>seam-core</code>.
@@ -153,7 +242,7 @@
 <div class="card">
   <h2>Installing — three steps, no Terminal</h2>
   <ol class="steps">
-    <li>Unzip and <b>double-click “安装 Keybord” (Install Keybord)</b>. It finds any older copy,
+    <li>Unzip and <b>double-click “安装 Demotic Keyboard” (Install Demotic Keyboard)</b>. It finds any older copy,
       tells you what it found, and installs to <code>~/Applications</code> for you.</li>
     <li>
       macOS will most likely block it the first time — “cannot verify the developer”. Open
@@ -165,7 +254,7 @@
         opens on a plain double-click afterwards.
       </p>
     </li>
-    <li>Open Keybord. It asks which language you fall back to, then walks you through installing a
+    <li>Open Demotic Keyboard. It asks which language you fall back to, then walks you through installing a
       model that runs <b>on your own machine</b> (about 2 GB; it asks before downloading).
       Without that model you can still type, but nothing gets corrected.</li>
   </ol>
@@ -217,7 +306,7 @@
 
   <h3>3. The refusals are worth as much as the successes</h3>
   <p>
-    Keybord has a guardrail that blocks any change it cannot justify, and <b>every block is logged</b>.
+    Demotic Keyboard has a guardrail that blocks any change it cannot justify, and <b>every block is logged</b>.
     That log is the only evidence I accept for widening what it is allowed to fix — categories get
     added because the log proves they are needed, never because they sound reasonable.
     When you send data back, you are sending that evidence.
@@ -262,11 +351,11 @@
   // The page reads latest.json first (same folder), so publishing a new build
   // is one file upload — no editing here. These are the fallbacks.
   var KB_CONFIG = {
-    downloadUrl: "https://github.com/bcdddm/keybord-releases/releases/download/v0.1-0f4ce82/Keybord-v0.1-0f4ce82.zip",
+    downloadUrl: "https://github.com/bcdddm/keybord-releases/releases/download/v0.1-a778068/Keybord-v0.1-a778068.zip",
     version: "v0.1",
-    build: "0f4ce82",
-    expiry: "2026-09-01",
-    sha256: "fb3f049b5639246f58453c16a1c3df5657f35bcf4557a6c102dca89ea17b3fd4",
+    build: "a778068",
+    expiry: "2026-09-02",
+    sha256: "d0adbbd1a54884aece51addb0ff87194a66ede85c60800226a6b884a06553f41",
     email: "55marshes-coder@icloud.com"
   };
 
@@ -307,7 +396,7 @@
         if (!mail.dataset.flagged) { mail.insertAdjacentHTML("afterend", " " + todo("email")); mail.dataset.flagged = "1"; }
         return;
       }
-      var subject = "Keybord optimisation data (" + (cfg.build || cfg.version || "") + ")";
+      var subject = "Demotic Keyboard optimisation data (" + (cfg.build || cfg.version || "") + ")";
       var body = [
         "(Please attach the file that \"Export data for optimisation…\" wrote, then send.)",
         "",
