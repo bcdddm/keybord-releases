@@ -44,6 +44,8 @@
      发光的轮廓，阴影也没有东西可落——同一组图在两套底色下不是同一个东西。
      与其做两套贴纸，不如把页面钉在浅色上。 */
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     margin: 0 auto; padding: 40px 20px 84px; max-width: 760px;
     font: 15.5px/1.7 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, sans-serif;
@@ -100,6 +102,29 @@
   .sticker:hover { transform: rotate(0deg) scale(1.06); }
   @media (prefers-reduced-motion: reduce) { .sticker { transition: none; } }
   @media (max-width: 560px) { .sticker { width: 74px; height: 74px; } }
+
+  /* ── 快速跳转 ────────────────────────────────────────────────
+     页面长到要滚好几屏，而使用者多半只想去其中一节（多数是 Download）。
+     贴在顶上、横向可滚——**窄屏不折行**，折行会把它撑成一整块挡住正文。 */
+  .jump {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+    margin: 0 -20px 22px; padding: 10px 20px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(1.6) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .jump::-webkit-scrollbar { display: none; }
+  .jump a {
+    flex: 0 0 auto; padding: 6px 13px; border-radius: 999px;
+    font-size: 13px; font-weight: 650; text-decoration: none; white-space: nowrap;
+    color: var(--muted); border: 1px solid var(--line); background: var(--card);
+  }
+  .jump a:hover { color: var(--fg); border-color: var(--fg); }
+  /* 第一个是下载：它是多数人来这儿的目的，给它实心 */
+  .jump a:first-child { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+  /* 锚点落点要躲开那条吸顶栏，否则跳过去标题正好被盖住 */
+  .card[id] { scroll-margin-top: 68px; }
 
   /* 徽章 */
   .pill {
@@ -237,8 +262,44 @@
   npnworkspace → <b>npm workspaces</b> &nbsp;·&nbsp; denfenneteily → <b>definitely</b>
 </p>
 
+<nav class="jump" aria-label="Jump to a section">
+  <a href="#get">Download</a>
+  <a href="#why">Why it’s different</a>
+  <a href="#data">The numbers</a>
+  <a href="#grammarly">vs. Grammarly</a>
+  <a href="#name">The name</a>
+  <a href="#does">What it does</a>
+  <a href="#beta">Experimental</a>
+  <a href="#install">Install</a>
+  <a href="#update">Updating</a>
+  <a href="#help">Help wanted</a>
+</nav>
+
+<!-- ── Download ───────────────────────────────────────────────── -->
+<div id="get" class="card hero"><div class="inner">
+  <h2>Download — and send me the ones it got wrong</h2>
+  <div class="row">
+    <a class="btn primary" id="kb-download" href="#">Download for macOS</a>
+    <a class="btn" id="kb-mail-top" href="#">Send me what it got wrong</a>
+    <span class="meta" id="kb-version"></span>
+  </div>
+  <p class="meta" style="margin-top:10px">
+    Those are the two things to do here. The second one is
+    <a href="#help">the single input that decides how good this can get</a> —
+    word-level records only, never your sentences.
+  </p>
+  <p class="meta" style="margin-top:12px">
+    macOS 13 or newer · Apple silicon and Intel · about 120 MB
+  </p>
+  <code class="sha mono" id="kb-sha"></code>
+  <p class="meta">
+    That is the checksum. To confirm nothing was altered in transit, run
+    <code>shasum -a 256 &lt;the file&gt;.zip</code> and compare.
+  </p>
+</div></div>
+
 <!-- ── What makes it different ────────────────────────────────── -->
-<div class="card">
+<div id="why" class="card">
   <h2>How this differs from the spell checker you already have</h2>
 
   <h3>It fixes <em>your</em> English, not English</h3>
@@ -276,7 +337,7 @@
 </div>
 
 <!-- ── The measurements ───────────────────────────────────────── -->
-<div class="card">
+<div id="data" class="card">
   <h2>The measurements this is built on</h2>
   <p>
     Before any of this was built there was one question: <b>does personalising actually help, or
@@ -350,7 +411,7 @@
 </div>
 
 <!-- ── Grammarly ──────────────────────────────────────────────── -->
-<div class="card">
+<div id="grammarly" class="card">
   <h2>And how it differs from Grammarly</h2>
   <p>
     This is the comparison most people reach for, so here it is plainly: <b>they are aimed at
@@ -416,7 +477,7 @@
 </div>
 
 <!-- ── The name ───────────────────────────────────────────────── -->
-<div class="card">
+<div id="name" class="card">
   <h2>Why it is called that</h2>
   <p>
     The Rosetta Stone carries the same text in three scripts. One is hieroglyphic — sacred, formal,
@@ -435,7 +496,7 @@
 </div>
 
 <!-- ── What it does ───────────────────────────────────────────── -->
-<div class="card">
+<div id="does" class="card">
   <h2>What it does</h2>
 
   <h3>Type by sound, anywhere</h3>
@@ -465,25 +526,8 @@
   </p>
 </div>
 
-<!-- ── Download ───────────────────────────────────────────────── -->
-<div class="card hero"><div class="inner">
-  <h2>Download</h2>
-  <div class="row">
-    <a class="btn primary" id="kb-download" href="#">Download for macOS</a>
-    <span class="meta" id="kb-version"></span>
-  </div>
-  <p class="meta" style="margin-top:12px">
-    macOS 13 or newer · Apple silicon and Intel · about 120 MB
-  </p>
-  <code class="sha mono" id="kb-sha"></code>
-  <p class="meta">
-    That is the checksum. To confirm nothing was altered in transit, run
-    <code>shasum -a 256 &lt;the file&gt;.zip</code> and compare.
-  </p>
-</div></div>
-
 <!-- ── This is an experimental build ──────────────────────────── -->
-<div class="card warn">
+<div id="beta" class="card warn">
   <h2>Everything published here is an experimental build — here is what that means</h2>
   <p>
     Not “nearly finished”. Experimental in the literal sense: <b>this is an attempt at a problem
@@ -520,7 +564,7 @@
 </div>
 
 <!-- ── Install ────────────────────────────────────────────────── -->
-<div class="card">
+<div id="install" class="card">
   <h2>Installing — three steps, no Terminal</h2>
   <ol class="steps">
     <li>Unzip and <b>double-click “安装 Demotic Keyboard” (Install Demotic Keyboard)</b>. It finds any older copy,
@@ -542,7 +586,7 @@
 </div>
 
 <!-- ── Updating ───────────────────────────────────────────────── -->
-<div class="card ok">
+<div id="update" class="card ok">
   <h2>Updating — your data stays</h2>
   <p>
     Download and double-click the installer again. It closes the running copy and replaces it.
@@ -562,7 +606,7 @@
 <hr>
 
 <!-- ── Why sending data back matters ──────────────────────────── -->
-<div class="card">
+<div id="help" class="card">
   <h2>The one thing I would love your help with</h2>
   <p>
     <b>Send me the words you got wrong.</b> Not as a favour — it is the single input that decides
@@ -668,11 +712,16 @@
       if (TODO.test(cfg.sha256 || "PASTE_")) { sha.innerHTML = todo("sha256"); }
       else { sha.textContent = "SHA-256  " + cfg.sha256; }
 
+      // 两个入口共用同一份 mailto：顶部那个（快速路口）与「Help wanted」里那个。
+      // **不复制一份逻辑**——两份 mailto 迟早会在主题或正文上分叉。
       var mail = document.getElementById("kb-mail");
+      var mailTop = document.getElementById("kb-mail-top");
       var copy = document.getElementById("kb-copy");
       if (TODO.test(cfg.email || "PASTE_")) {
         mail.removeAttribute("href");
+        mailTop.removeAttribute("href");
         mail.style.opacity = ".55";
+        mailTop.style.opacity = ".55";
         copy.disabled = true;
         if (!mail.dataset.flagged) { mail.insertAdjacentHTML("afterend", " " + todo("email")); mail.dataset.flagged = "1"; }
         return;
@@ -688,6 +737,7 @@
       ].join("\n");
       mail.href = "mailto:" + cfg.email + "?subject=" + encodeURIComponent(subject)
         + "&body=" + encodeURIComponent(body);
+      mailTop.href = mail.href;
       document.getElementById("kb-foot-mail").innerHTML =
         '<a href="mailto:' + cfg.email + '">' + cfg.email + '</a>';
       copy.addEventListener("click", function () {
