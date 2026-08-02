@@ -27,60 +27,124 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demotic Keyboard — type English by sound</title>
 <style>
+  /* ── WWDC 贴纸风 ────────────────────────────────────────────────
+     每一块都是一张「贴纸」：厚圆角、外面一圈亮边、底下一层软阴影，
+     像真的贴在页面上。配色走 Apple 那套饱和渐变，深浅两套都给。
+     **不用外部字体、不用图片**——整页仍然是一个自足的 HTML 文件。 */
   :root {
-    --bg: #ffffff; --fg: #17191c; --muted: #5f6672; --line: #e5e7eb; --card: #fafafa;
-    --accent: #1f6feb; --warn-bg: #fff7ed; --warn-line: #fdba74;
-    --ok-bg: #f0fdf4; --ok-line: #86efac; --bad: #dc2626;
+    --bg: #f6f6f8; --fg: #16171b; --muted: #62687a; --line: #e6e6ee; --card: #ffffff;
+    --accent: #4b4f58; --accent-2: #4b4f58; --accent-3: #4b4f58; --link: #2f6fd0;
+    --warn-bg: #fff6ec; --warn-line: #ffcf9a;
+    --ok-bg: #edfff5; --ok-line: #8ce9b4; --bad: #e0343c;
+    --ring: rgba(255,255,255,0.85);
+    --shadow: 0 10px 24px rgba(24,20,60,0.10), 0 2px 5px rgba(24,20,60,0.06);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0f1115; --fg: #e8eaed; --muted: #9aa1ab; --line: #262a31; --card: #161a20;
-      --accent: #6aa4ff; --warn-bg: #2a1f12; --warn-line: #7c4a12;
-      --ok-bg: #10231a; --ok-line: #1e5c3a; --bad: #f87171;
+      --bg: #0b0b11; --fg: #f1f1f6; --muted: #a0a5b8; --line: #262838; --card: #16172099;
+      --accent: #c9ccd6; --accent-2: #c9ccd6; --accent-3: #c9ccd6; --link: #7fb0ff;
+      --warn-bg: #2a1f12; --warn-line: #7c4a12;
+      --ok-bg: #0f2a1c; --ok-line: #1f6b43; --bad: #ff7b7b;
+      --ring: rgba(255,255,255,0.10);
+      --shadow: 0 14px 34px rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.35);
     }
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0 auto; padding: 48px 22px 72px; max-width: 720px;
-    font: 15.5px/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    margin: 0 auto; padding: 40px 20px 84px; max-width: 760px;
+    font: 15.5px/1.7 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, sans-serif;
     color: var(--fg); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
   }
-  h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 10px; }
-  h2 { font-size: 19px; margin: 0 0 12px; letter-spacing: -0.01em; }
-  h3 { font-size: 15px; margin: 18px 0 6px; }
+  h1 {
+    font-size: clamp(38px, 8vw, 62px); line-height: 1.02; letter-spacing: -0.035em;
+    margin: 6px 0 14px; font-weight: 800; color: var(--fg);
+  }
+  h2 { font-size: 21px; margin: 0 0 12px; letter-spacing: -0.02em; font-weight: 750; }
+  h3 { font-size: 15.5px; margin: 20px 0 6px; font-weight: 700; }
   p { margin: 0 0 12px; }
-  .lede { color: var(--muted); font-size: 17px; margin: 0 0 30px; }
-  .card { border: 1px solid var(--line); background: var(--card); border-radius: 14px; padding: 22px; margin: 0 0 18px; }
+  .lede { color: var(--muted); font-size: 17.5px; margin: 0 0 26px; max-width: 60ch; }
+
+  /* 贴纸本体 */
+  .card {
+    position: relative; background: var(--card);
+    border: 1px solid var(--line); border-radius: 24px; padding: 26px 24px; margin: 0 0 20px;
+    box-shadow: var(--shadow);
+    backdrop-filter: saturate(1.4) blur(14px);
+  }
+  .card::before {  /* 上缘那一道高光，贴纸的「厚度」 */
+    content: ""; position: absolute; inset: 1px 1px auto; height: 46%;
+    border-radius: 23px 23px 40% 40% / 23px 23px 18% 18%;
+    background: linear-gradient(180deg, var(--ring), transparent);
+    pointer-events: none;
+  }
+  .card > * { position: relative; }
   .card.warn { background: var(--warn-bg); border-color: var(--warn-line); }
   .card.ok { background: var(--ok-bg); border-color: var(--ok-line); }
-  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  a.btn, button.btn {
-    display: inline-block; border: 1px solid var(--line); background: var(--bg); color: var(--fg);
-    border-radius: 10px; padding: 11px 18px; font: inherit; font-size: 14.5px;
-    text-decoration: none; cursor: pointer;
+  /* 重点那张：外面再套一圈渐变描边 */
+  /* 重点那张只靠**边框粗一点 + 影子重一点**站出来，不靠颜色。 */
+  .card.hero {
+    border: 2px solid var(--fg); padding: 0; border-radius: 26px; background: var(--card);
+    box-shadow: 0 14px 30px rgba(20,16,50,0.16), 0 3px 8px rgba(20,16,50,0.08);
   }
-  a.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
-  a.btn:hover, button.btn:hover { filter: brightness(1.07); }
+  .card.hero > .inner {
+    background: var(--card); border-radius: 24px; padding: 26px 24px;
+    backdrop-filter: saturate(1.4) blur(14px);
+  }
+  .card.hero::before { display: none; }
+
+  /* ── 贴纸 ────────────────────────────────────────────────────
+     模切贴纸的三件事：**一圈白边**（模切留白）、**一层软阴影**（贴在纸上）、
+     **一点点歪**（手贴的从来不是正的）。悬停时抬一下。 */
+  .stickers { display: flex; gap: 16px; flex-wrap: wrap; margin: 4px 0 30px; }
+  .sticker {
+    width: 96px; height: 96px; display: block;
+    filter: drop-shadow(0 6px 10px rgba(20,16,50,0.22));
+    transition: transform .16s cubic-bezier(.2,.8,.3,1);
+  }
+  .sticker:nth-child(odd) { transform: rotate(-5deg); }
+  .sticker:nth-child(even) { transform: rotate(4deg); }
+  .sticker:hover { transform: rotate(0deg) scale(1.06); }
+  @media (prefers-reduced-motion: reduce) { .sticker { transition: none; } }
+  @media (max-width: 560px) { .sticker { width: 74px; height: 74px; } }
+
+  /* 徽章 */
+  .pill {
+    display: inline-block; padding: 5px 12px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: 0.01em;
+    background: transparent; color: var(--muted); border: 1px solid var(--line);
+  }
+
+  a.btn, button.btn {
+    display: inline-block; padding: 12px 20px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card); color: var(--fg);
+    text-decoration: none; font-size: 14.5px; font-weight: 650; cursor: pointer;
+    transition: transform .12s ease, filter .12s ease;
+  }
+  a.btn.primary {
+    border: 1px solid var(--fg); color: var(--bg); background: var(--fg); font-weight: 750;
+  }
+  a.btn:hover, button.btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  @media (prefers-reduced-motion: reduce) { a.btn, button.btn { transition: none; } }
+
   .meta { color: var(--muted); font-size: 13px; }
   code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
-    background: rgba(127,127,127,.13); padding: 1px 5px; border-radius: 4px; }
-  .sha { display: block; word-break: break-all; margin-top: 10px; padding: 9px 11px; }
-  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
-  ol.steps > li { counter-increment: s; position: relative; padding-left: 36px; margin-bottom: 16px; }
-  ol.steps > li:last-child { margin-bottom: 0; }
-  ol.steps > li::before {
-    content: counter(s); position: absolute; left: 0; top: 1px; width: 24px; height: 24px;
-    border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700;
-    display: grid; place-items: center;
-  }
-  ul.plain { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
-  ul.plain li { margin-bottom: 5px; }
+    background: color-mix(in srgb, var(--fg) 7%, transparent); padding: 1.5px 6px; border-radius: 7px; }
+  .sha { display: block; margin: 12px 0 4px; word-break: break-all; color: var(--muted); background: none; padding: 0; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  ul, ol { margin: 0 0 12px; padding-left: 20px; }
+  li { margin: 0 0 7px; }
+  hr { border: none; border-top: 1px solid var(--line); margin: 30px 0; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 34px; }
+  .pair { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; }
+  .pair b { color: var(--link); font-weight: 700; }
+
   table.cmp { border-collapse: collapse; width: 100%; margin: 14px 0 6px; font-size: 14px; }
-  table.cmp th, table.cmp td { border-top: 1px solid var(--line); padding: 9px 10px; text-align: left;
-                               vertical-align: top; }
-  table.cmp thead th { border-top: none; color: var(--muted); font-weight: 600; font-size: 12.5px;
-                       letter-spacing: 0.02em; text-transform: uppercase; }
+  table.cmp th, table.cmp td { border-top: 1px solid var(--line); padding: 10px; text-align: left; vertical-align: top; }
+  table.cmp thead th { border-top: none; color: var(--muted); font-weight: 700; font-size: 12px;
+                       letter-spacing: 0.04em; text-transform: uppercase; }
   table.cmp td:first-child { color: var(--muted); width: 27%; }
+  table.cmp td b { color: var(--fg); }
   @media (max-width: 620px) {
     table.cmp, table.cmp tbody, table.cmp tr, table.cmp td { display: block; width: auto; }
     table.cmp thead { display: none; }
@@ -88,21 +152,92 @@
     table.cmp tr { border-top: 1px solid var(--line); padding: 10px 0; display: block; }
     table.cmp td:first-child { width: auto; font-size: 12.5px; }
   }
-  .pair { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; }
-  .pair b { color: var(--accent); font-weight: 600; }
-  .todo { color: var(--bad); font-weight: 700; }
-  hr { border: 0; border-top: 1px solid var(--line); margin: 34px 0; }
-  footer { color: var(--muted); font-size: 13px; margin-top: 34px; }
+  /* 研究报告那张表：数字要能一眼比出来 */
+  table.res { border-collapse: collapse; width: 100%; margin: 14px 0 8px; font-size: 13.5px; }
+  table.res th, table.res td { border-bottom: 1px solid var(--line); padding: 9px 8px; text-align: right; }
+  table.res th:first-child, table.res td:first-child { text-align: left; }
+  table.res thead th { color: var(--muted); font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; }
+  table.res tr.win td { background: color-mix(in srgb, var(--fg) 6%, transparent); font-weight: 700; }
+  table.res td.big { font-size: 15px; font-weight: 750; }
+  table.res td.bad { color: var(--bad); font-weight: 700; }
+  @media (max-width: 620px) { table.res { font-size: 12.5px; } table.res th, table.res td { padding: 7px 4px; } }
 </style>
 </head>
 <body>
 
+<p style="margin:0 0 10px"><span class="pill">macOS · runs on your Mac</span>
+   <span class="pill">experimental build</span></p>
 <h1>Demotic Keyboard</h1>
 <p class="lede">
   Type English the way it sounds. It works out the word you meant — from how it sounds
   <em>and</em> from what it has learned about <em>you</em>. It also reads a foreign passage back
   to you in your own language. Everything runs on your own Mac; nothing you type leaves it.
 </p>
+
+<div class="stickers" role="img"
+     aria-label="Five stickers: a keycap, sound becoming a word, the Rosetta stone, two languages, and your Mac keeping it local">
+
+  <!-- 键帽：照声音打字，从这一个键开始 -->
+  <svg class="sticker" viewBox="0 0 96 96" aria-hidden="true">
+    <rect x="8" y="8" width="80" height="80" rx="22" fill="#fff"/>
+    <rect x="13" y="13" width="70" height="70" rx="18" fill="#6b4dff"/>
+    <rect x="13" y="13" width="70" height="42" rx="18" fill="#8a72ff"/>
+    <rect x="24" y="26" width="48" height="34" rx="9" fill="#fff" opacity=".95"/>
+    <text x="48" y="51" font-size="21" font-weight="800" text-anchor="middle"
+          fill="#4a30d8" font-family="-apple-system, sans-serif">⌥</text>
+    <rect x="30" y="66" width="36" height="6" rx="3" fill="#fff" opacity=".55"/>
+  </svg>
+
+  <!-- 声音变成词：波形 → abc -->
+  <svg class="sticker" viewBox="0 0 96 96" aria-hidden="true">
+    <circle cx="48" cy="48" r="42" fill="#fff"/>
+    <circle cx="48" cy="48" r="37" fill="#00b3e6"/>
+    <g stroke="#fff" stroke-width="5" stroke-linecap="round">
+      <path d="M22 48v0"/><path d="M31 39v18"/><path d="M40 32v32"/><path d="M49 41v14"/>
+    </g>
+    <path d="M58 48h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M67 43l6 5-6 5" fill="none" stroke="#fff" stroke-width="4"
+          stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+
+  <!-- 罗塞塔石碑：三种文字，最下面那一层是平民写的 -->
+  <svg class="sticker" viewBox="0 0 96 96" aria-hidden="true">
+    <path d="M22 10h52a6 6 0 0 1 6 6v58a12 12 0 0 1-12 12H28a12 12 0 0 1-12-12V16a6 6 0 0 1 6-6z" fill="#fff"/>
+    <path d="M25 15h46a4 4 0 0 1 4 4v54a9 9 0 0 1-9 9H30a9 9 0 0 1-9-9V19a4 4 0 0 1 4-4z" fill="#c98a3a"/>
+    <g fill="#fff" opacity=".62">
+      <rect x="29" y="24" width="8" height="8" rx="2"/><rect x="41" y="24" width="8" height="8" rx="2"/>
+      <rect x="53" y="24" width="8" height="8" rx="2"/><rect x="63" y="24" width="5" height="8" rx="2"/>
+    </g>
+    <g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".82">
+      <path d="M29 45h38"/><path d="M29 53h30"/>
+    </g>
+    <g stroke="#fff" stroke-width="3.4" stroke-linecap="round">
+      <path d="M29 66h38"/><path d="M29 73h24"/>
+    </g>
+  </svg>
+
+  <!-- 两门语言：一边母语、一边你写的那门 -->
+  <svg class="sticker" viewBox="0 0 96 96" aria-hidden="true">
+    <circle cx="48" cy="48" r="42" fill="#fff"/>
+    <path d="M48 11a37 37 0 0 0 0 74z" fill="#ff4d8d"/>
+    <path d="M48 11a37 37 0 0 1 0 74z" fill="#ffa53d"/>
+    <text x="30" y="57" font-size="26" font-weight="800" text-anchor="middle"
+          fill="#fff" font-family="-apple-system, sans-serif">文</text>
+    <text x="66" y="57" font-size="26" font-weight="800" text-anchor="middle"
+          fill="#fff" font-family="-apple-system, sans-serif">A</text>
+  </svg>
+
+  <!-- 留在这台 Mac 上 -->
+  <svg class="sticker" viewBox="0 0 96 96" aria-hidden="true">
+    <rect x="8" y="14" width="80" height="68" rx="20" fill="#fff"/>
+    <rect x="13" y="19" width="70" height="46" rx="12" fill="#1f2937"/>
+    <rect x="20" y="70" width="56" height="7" rx="3.5" fill="#cbd5e1"/>
+    <path d="M40 42v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#34d399"
+          stroke-width="4.5" stroke-linecap="round"/>
+    <rect x="36" y="41" width="24" height="18" rx="5" fill="#34d399"/>
+    <circle cx="48" cy="49" r="2.6" fill="#0f172a"/>
+  </svg>
+</div>
 
 <p class="pair" style="margin-bottom:26px">
   pernans → <b>pronounce</b> &nbsp;·&nbsp; seperet → <b>separate</b> &nbsp;·&nbsp;
@@ -144,6 +279,80 @@
     yourself. The app makes exactly one outbound request in its whole life: a once-a-day check for a
     newer version, which sends nothing at all — not even which version you are on. You can turn that
     off too.
+  </p>
+</div>
+
+<!-- ── The measurements ───────────────────────────────────────── -->
+<div class="card">
+  <h2>The measurements this is built on</h2>
+  <p>
+    Before any of this was built there was one question: <b>does personalising actually help, or
+    does it just feel like it should?</b> Here is the run that answered it, and the honest numbers
+    around it. Same corpus throughout: <b>109 real sentences</b> I actually mistyped
+    (59 sound-alike · 37 with names only I use · 13 that were already correct and must not be touched).
+  </p>
+
+  <h3>1. What you already have gets 19.3%</h3>
+  <p>
+    macOS's own correction, measured on the same 109 sentences:
+  </p>
+  <table class="res">
+    <thead><tr><th>bucket</th><th>n</th><th>sentences right</th></tr></thead>
+    <tbody>
+      <tr><td>overall</td><td>109</td><td class="big">19.3%</td></tr>
+      <tr><td>ordinary sentences</td><td>59</td><td>13.6%</td></tr>
+      <tr><td><b>sentences with my own names in them</b></td><td>37</td><td class="bad">0%</td></tr>
+      <tr><td>already correct — must not touch</td><td>13</td><td>100%</td></tr>
+    </tbody>
+  </table>
+  <p class="meta">
+    <b>Zero</b> on the third row is the whole story. <code>leoskeybord</code>, <code>budoux</code>,
+    <code>indesion</code> — not in any system dictionary, so not one of them was recovered.
+    It also cannot split words (<code>Englishbace</code> → <code>English based</code> is beyond a
+    per-word engine), and when it does act it sometimes picks by letter-distance rather than sound:
+    <code>pernans</code> → <i>pronouns</i>, when the word was <i>pronounce</i>.
+  </p>
+
+  <h3>2. Giving the model your own words moves the number that matters</h3>
+  <table class="res">
+    <thead><tr><th>setup</th><th>overall</th><th>your-names sentences</th></tr></thead>
+    <tbody>
+      <tr><td>macOS built-in</td><td>19.3%</td><td class="bad">0%</td></tr>
+      <tr><td>local 3B, plain prompt</td><td>24.8%</td><td>2.7%</td></tr>
+      <tr><td>local 3B, <b>+ your vocabulary</b></td><td>31.2%</td><td>21.6%</td></tr>
+      <tr class="win"><td>larger model, <b>+ your vocabulary</b></td><td>44–47%</td><td>51.4%</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Three different models — one local, two cloud — all landed on <b>the same 51.4%</b> once they were
+    given the user's own words, up from 0–8% without. <b>The same number across unrelated models is
+    the signal</b>: that gain comes from the vocabulary, not from any one model being clever.
+    Meanwhile the ordinary sentences barely moved — which is exactly right, since your vocabulary
+    has nothing to say about them.
+  </p>
+
+  <h3>3. What did <em>not</em> work — kept here on purpose</h3>
+  <ul>
+    <li>
+      <b>A bigger model is not a better model here.</b> A 7.6 GB local model scored the same as a
+      1.0 GB one (20.0% proposal recall each). What helped was running <b>two different</b> small
+      models and merging their answers — 32.0% — because they fail in different places.
+    </li>
+    <li>
+      <b>Context re-ranking made it worse and was switched off.</b> Top-1 fell from 78.8% to 33.3%;
+      of 19 sentences it changed, 18 got worse.
+    </li>
+    <li>
+      <b>Structured output broke translation outright.</b> Constraining the model to a JSON shape made
+      it return the source text untranslated — it spent its attention satisfying the format.
+      Removing the constraint fixed it.
+    </li>
+  </ul>
+  <p class="meta">
+    These are in the repo, not summarised from memory: <code>docs/poc/</code> holds each run with its
+    environment, method, and per-sentence results, and the benchmarks are re-runnable
+    (<code>npm run bench:sampling</code>). Numbers measured on unreviewed or synthetic sentences are
+    barred from being reported as accuracy at all — that rule is written into the project's constraints.
   </p>
 </div>
 
@@ -264,7 +473,7 @@
 </div>
 
 <!-- ── Download ───────────────────────────────────────────────── -->
-<div class="card">
+<div class="card hero"><div class="inner">
   <h2>Download</h2>
   <div class="row">
     <a class="btn primary" id="kb-download" href="#">Download for macOS</a>
@@ -278,7 +487,7 @@
     That is the checksum. To confirm nothing was altered in transit, run
     <code>shasum -a 256 &lt;the file&gt;.zip</code> and compare.
   </p>
-</div>
+</div></div>
 
 <!-- ── This is an experimental build ──────────────────────────── -->
 <div class="card warn">
