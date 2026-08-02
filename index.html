@@ -21,7 +21,7 @@
   ── 同一份内容要贴进 Wix 的话 ────────────────────────────────────
   用 `wix-embed.html`（那一份是嵌入代码，没有 <html>/<head>）。
 -->
-<html lang="en">
+<html lang="en" style="color-scheme: light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,7 +29,7 @@
 <style>
   /* ── WWDC 贴纸风 ────────────────────────────────────────────────
      每一块都是一张「贴纸」：厚圆角、外面一圈亮边、底下一层软阴影，
-     像真的贴在页面上。配色走 Apple 那套饱和渐变，深浅两套都给。
+     像真的贴在页面上。**颜色全部让给贴纸**，页面本身近乎单色。
      **不用外部字体、不用图片**——整页仍然是一个自足的 HTML 文件。 */
   :root {
     --bg: #f6f6f8; --fg: #16171b; --muted: #62687a; --line: #e6e6ee; --card: #ffffff;
@@ -39,16 +39,10 @@
     --ring: rgba(255,255,255,0.85);
     --shadow: 0 10px 24px rgba(24,20,60,0.10), 0 2px 5px rgba(24,20,60,0.06);
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0b0b11; --fg: #f1f1f6; --muted: #a0a5b8; --line: #262838; --card: #16172099;
-      --accent: #c9ccd6; --accent-2: #c9ccd6; --accent-3: #c9ccd6; --link: #7fb0ff;
-      --warn-bg: #2a1f12; --warn-line: #7c4a12;
-      --ok-bg: #0f2a1c; --ok-line: #1f6b43; --bad: #ff7b7b;
-      --ring: rgba(255,255,255,0.10);
-      --shadow: 0 14px 34px rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.35);
-    }
-  }
+  /* **不跟随系统夜间模式**（Leo 2026-08-03）。
+     贴纸是照浅色底设计的：白色模切边 + 软阴影，在深底上那圈白边会变成
+     发光的轮廓，阴影也没有东西可落——同一组图在两套底色下不是同一个东西。
+     与其做两套贴纸，不如把页面钉在浅色上。 */
   * { box-sizing: border-box; }
   body {
     margin: 0 auto; padding: 40px 20px 84px; max-width: 760px;
@@ -81,7 +75,6 @@
   .card > * { position: relative; }
   .card.warn { background: var(--warn-bg); border-color: var(--warn-line); }
   .card.ok { background: var(--ok-bg); border-color: var(--ok-line); }
-  /* 重点那张：外面再套一圈渐变描边 */
   /* 重点那张只靠**边框粗一点 + 影子重一点**站出来，不靠颜色。 */
   .card.hero {
     border: 2px solid var(--fg); padding: 0; border-radius: 26px; background: var(--card);
