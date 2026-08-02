@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "version": "0.1.0",
-  "build": "cd44d67",
-  "expiry": "2026-08-31",
-  "sha256": "a7c4d185758457b18a1f2f1e49a4f80286e28c6f1baf6206602a2706da22b09e",
-  "downloadURL": "https://github.com/bcdddm/keybord-releases/releases/download/v0.1-cd44d67/Keybord-v0.1-cd44d67.zip",
+  "build": "0f4ce82",
+  "expiry": "2026-09-01",
+  "sha256": "fb3f049b5639246f58453c16a1c3df5657f35bcf4557a6c102dca89ea17b3fd4",
+  "downloadURL": "https://github.com/bcdddm/keybord-releases/releases/download/v0.1-0f4ce82/Keybord-v0.1-0f4ce82.zip",
   "pageURL": "https://www.leoluchino.com/keybord",
-  "notes": ""
+  "notes": "Now suggests phonetic candidates when the model stays silent; candidates no longer jump; 0 = none of these, 9 = skip; mouse selection; corrections flash when applied."
 }
