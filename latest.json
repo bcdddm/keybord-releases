@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "version": "0.1.0",
-  "build": "a778068",
+  "build": "d56f546",
   "expiry": "2026-09-02",
-  "sha256": "d0adbbd1a54884aece51addb0ff87194a66ede85c60800226a6b884a06553f41",
-  "downloadURL": "https://github.com/bcdddm/keybord-releases/releases/download/v0.1-a778068/Keybord-v0.1-a778068.zip",
+  "sha256": "065a6ac99ccd37c4e412b12415304b06f1f185861efd03349717772ad2aa37cc",
+  "downloadURL": "https://github.com/bcdddm/keybord-releases/releases/download/v0.1-d56f546/Keybord-v0.1-d56f546.zip",
   "pageURL": "https://bcdddm.github.io/keybord-releases/",
-  "notes": "Demotic Keyboard：整段翻译（任何语言 ⇄ 母语）、⌥⇧Space、翻译设置独立成页、长文可滚动。"
+  "notes": "行内教学：正在打 `错词/对词` 时不再同时猜你拼错了，改成提示「再打一个空格就记住」。"
 }
