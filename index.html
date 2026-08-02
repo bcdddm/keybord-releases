@@ -75,6 +75,19 @@
   }
   ul.plain { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
   ul.plain li { margin-bottom: 5px; }
+  table.cmp { border-collapse: collapse; width: 100%; margin: 14px 0 6px; font-size: 14px; }
+  table.cmp th, table.cmp td { border-top: 1px solid var(--line); padding: 9px 10px; text-align: left;
+                               vertical-align: top; }
+  table.cmp thead th { border-top: none; color: var(--muted); font-weight: 600; font-size: 12.5px;
+                       letter-spacing: 0.02em; text-transform: uppercase; }
+  table.cmp td:first-child { color: var(--muted); width: 27%; }
+  @media (max-width: 620px) {
+    table.cmp, table.cmp tbody, table.cmp tr, table.cmp td { display: block; width: auto; }
+    table.cmp thead { display: none; }
+    table.cmp td { border-top: none; padding: 2px 0; }
+    table.cmp tr { border-top: 1px solid var(--line); padding: 10px 0; display: block; }
+    table.cmp td:first-child { width: auto; font-size: 12.5px; }
+  }
   .pair { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; }
   .pair b { color: var(--accent); font-weight: 600; }
   .todo { color: var(--bad); font-weight: 700; }
@@ -131,6 +144,72 @@
     yourself. The app makes exactly one outbound request in its whole life: a once-a-day check for a
     newer version, which sends nothing at all — not even which version you are on. You can turn that
     off too.
+  </p>
+</div>
+
+<!-- ── Grammarly ──────────────────────────────────────────────── -->
+<div class="card">
+  <h2>And how it differs from Grammarly</h2>
+  <p>
+    This is the comparison most people reach for, so here it is plainly: <b>they are aimed at
+    different moments in writing</b>, and for most of what Grammarly does, Grammarly is the better
+    tool. The gap is in one specific place.
+  </p>
+
+  <table class="cmp">
+    <thead>
+      <tr><th></th><th>Grammarly</th><th>Demotic Keyboard</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Assumes</td>
+        <td>You can nearly spell the word — it starts from something close</td>
+        <td><b>You cannot spell it at all</b> — it starts from how it sounds</td>
+      </tr>
+      <tr>
+        <td><code>denfenneteily</code></td>
+        <td>Far from <i>definitely</i> in letters. Edit-distance and context have little to work with</td>
+        <td>Close to <i>definitely</i> in <b>sound</b>, which is the axis it searches on</td>
+      </tr>
+      <tr>
+        <td><code>seemcore</code></td>
+        <td>Can be told to stop flagging it. It cannot learn that you meant <code>seam-core</code></td>
+        <td>Learns the mapping, from you, and applies it next time</td>
+      </tr>
+      <tr>
+        <td>Your text</td>
+        <td>Goes to their servers to be analysed</td>
+        <td><b>Never leaves this Mac.</b> One outbound request exists in the whole app: a version
+            check that sends nothing at all</td>
+      </tr>
+      <tr>
+        <td>When unsure</td>
+        <td>Suggests anyway</td>
+        <td>Leaves your text exactly as written, and says it was not sure</td>
+      </tr>
+      <tr>
+        <td>Needs</td>
+        <td>An account; the useful parts are a subscription</td>
+        <td>No account. A local model you install once (about 1&nbsp;GB)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Where Grammarly is straightforwardly better</h3>
+  <p>
+    Grammar, tone, clarity, rewriting a clumsy sentence into a good one — <b>this tool does none of
+    that and is not trying to.</b> Grammarly also runs everywhere: Windows, the web, your phone,
+    inside Word. This is macOS only, needs a model on disk and a couple of gigabytes of memory while
+    it thinks, and it is an experimental build besides.
+  </p>
+
+  <h3>So the honest summary</h3>
+  <p>
+    Grammarly polishes English you can <em>already mostly write</em>. This is for the moment before
+    that — when you know the word, you can say it, and you simply cannot spell it; or when the word
+    is yours and no general tool has ever heard of it. <b>If you write English fluently and want it
+    to read better, use Grammarly.</b> If the thing that slows you down is reaching for a spelling
+    you never learned, that is the gap this was built for.
   </p>
 </div>
 
