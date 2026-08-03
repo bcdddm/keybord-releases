@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "version": "0.1.0",
-  "build": "d56f546",
+  "build": "d0b52ea",
   "expiry": "2026-09-02",
-  "sha256": "065a6ac99ccd37c4e412b12415304b06f1f185861efd03349717772ad2aa37cc",
-  "downloadURL": "https://github.com/bcdddm/keybord-releases/releases/download/v0.1-d56f546/Keybord-v0.1-d56f546.zip",
+  "sha256": "c3e8d4486a44844db695ef107acd6d4b240dde6cb0ce482fb292b38b55f24620",
+  "downloadURL": "https://github.com/bcdddm/keybord-releases/releases/download/v0.1-d0b52ea/Keybord-v0.1-d0b52ea.zip",
   "pageURL": "https://bcdddm.github.io/keybord-releases/",
-  "notes": "行内教学：正在打 `错词/对词` 时不再同时猜你拼错了，改成提示「再打一个空格就记住」。"
+  "notes": "模式变成看得见的了：标题栏右上角有「修正／翻译」，点一下就切。翻译态下贴上一段会重新翻译；⌥Space 不再关窗。"
 }
