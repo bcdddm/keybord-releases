@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "version": "0.1.0",
-  "build": "d0b52ea",
-  "expiry": "2026-09-02",
-  "sha256": "c3e8d4486a44844db695ef107acd6d4b240dde6cb0ce482fb292b38b55f24620",
-  "downloadURL": "https://github.com/bcdddm/keybord-releases/releases/download/v0.1-d0b52ea/Keybord-v0.1-d0b52ea.zip",
+  "build": "37cdcad",
+  "expiry": "2026-09-03",
+  "sha256": "40d21c5d62057ca5c0f48291c90a5717bca830c5d64c7973f2b9442935e523db",
+  "downloadURL": "https://github.com/bcdddm/keybord-releases/releases/download/v0.1-37cdcad/Keybord-v0.1-37cdcad.zip",
   "pageURL": "https://bcdddm.github.io/keybord-releases/",
-  "notes": "模式变成看得见的了：标题栏右上角有「修正／翻译」，点一下就切。翻译态下贴上一段会重新翻译；⌥Space 不再关窗。"
+  "notes": "方案 R（结构化候选选择）接进生产，设置里可手动选改写架构；性能测试面板加了 L/R 对比按钮；模型选择器整理，4B/Q6 等模型不用再往下翻半页找。"
 }
