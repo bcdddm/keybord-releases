@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "version": "0.1.0",
-  "build": "37cdcad",
-  "expiry": "2026-09-03",
-  "sha256": "40d21c5d62057ca5c0f48291c90a5717bca830c5d64c7973f2b9442935e523db",
-  "downloadURL": "https://github.com/bcdddm/keybord-releases/releases/download/v0.1-37cdcad/Keybord-v0.1-37cdcad.zip",
+  "build": "4e05483",
+  "expiry": "2026-09-05",
+  "sha256": "e5d9040e9b078e361d3acfb5b97e174341b114b2fe895ae586aa44c10a392719",
+  "downloadURL": "https://github.com/bcdddm/keybord-releases/releases/download/v0.1-4e05483/Keybord-v0.1-4e05483.zip",
   "pageURL": "https://bcdddm.github.io/keybord-releases/",
-  "notes": "方案 R（结构化候选选择）接进生产，设置里可手动选改写架构；性能测试面板加了 L/R 对比按钮；模型选择器整理，4B/Q6 等模型不用再往下翻半页找。"
+  "notes": "这一版主要在修键盘：Esc 分级、数字键不再被吃、空格确认、⌘Q 能退出；翻译加了 ⇥ 换方向与系统翻译兜底；唤起快捷键可改。"
 }
