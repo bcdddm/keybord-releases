@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "version": "0.1.0",
-  "build": "4e05483",
-  "expiry": "2026-09-05",
-  "sha256": "e5d9040e9b078e361d3acfb5b97e174341b114b2fe895ae586aa44c10a392719",
-  "downloadURL": "https://github.com/bcdddm/keybord-releases/releases/download/v0.1-4e05483/Keybord-v0.1-4e05483.zip",
+  "build": "a03b861",
+  "expiry": "2026-09-06",
+  "sha256": "33c8fd07f74ad451dc3ca3d6e6f3e34bacba616bf254e656ffd125b15cbc5455",
+  "downloadURL": "https://github.com/bcdddm/keybord-releases/releases/download/v0.1-a03b861/Keybord-v0.1-a03b861.zip",
   "pageURL": "https://bcdddm.github.io/keybord-releases/",
-  "notes": "这一版主要在修键盘：Esc 分级、数字键不再被吃、空格确认、⌘Q 能退出；翻译加了 ⇥ 换方向与系统翻译兜底；唤起快捷键可改。"
+  "notes": "翻译修到能用：自动挑这一档里最强的模型（成功率 67%→100%）、可单独指定翻译模型、一份文档只有一个方向、译不出来会说出来；键盘 Esc 分级/数字键/空格确认/⌘Q 都修好了。"
 }
