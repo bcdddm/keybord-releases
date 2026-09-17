@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "version": "0.1.0",
-  "build": "a03b861",
-  "expiry": "2026-09-06",
-  "sha256": "33c8fd07f74ad451dc3ca3d6e6f3e34bacba616bf254e656ffd125b15cbc5455",
-  "downloadURL": "https://github.com/bcdddm/keybord-releases/releases/download/v0.1-a03b861/Keybord-v0.1-a03b861.zip",
+  "build": "4a66aaa",
+  "expiry": "2026-10-18",
+  "sha256": "f49d64cdfafdebb17527809402b6185a89d062f03d787a9c6c8d1d7da6fbc6c6",
+  "downloadURL": "https://github.com/bcdddm/keybord-releases/releases/download/v0.1-4a66aaa/Keybord-v0.1-4a66aaa.zip",
   "pageURL": "https://bcdddm.github.io/keybord-releases/",
-  "notes": "翻译修到能用：自动挑这一档里最强的模型（成功率 67%→100%）、可单独指定翻译模型、一份文档只有一个方向、译不出来会说出来；键盘 Esc 分级/数字键/空格确认/⌘Q 都修好了。"
+  "notes": "取消翻译不再误报完成或留下后台工作；已确认的个人修正会立即刷新排序；大型资料夹扫描加入工作量上限；模型失败时的系统翻译救援更可靠。"
 }
